@@ -492,6 +492,11 @@ export const publications: { authorship: string; title: string; venue: string; n
 /** smaller things, listed in one line each under the cards */
 export const alsoPulled: { title: string; note: string; href?: string }[] = [
   {
+    title: "Startup Atlas (a live map of 14.8k US startups)",
+    note: "YC and SEC Form D data joined and geocoded by a nightly Python pipeline, drawn with Canvas 2D and plain JavaScript",
+    href: "https://atlas.thanooj.com",
+  },
+  {
     title: "NYC taxi demand pipeline",
     note: "the course template the Citi Bike project was adapted from; hourly demand, same stack, a map of predictions by zone",
     href: "https://github.com/thanoojrao/sp25_taxi-main",
