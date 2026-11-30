@@ -321,51 +321,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "startup-atlas",
-    seoTitle: "Startup Atlas: an interactive map of 14,800 US startups",
-    metaDescription: "An interactive map of 14,825 US startups from YC and SEC Form D filings, built with Canvas 2D and plain JavaScript, rebuilt nightly by a Python pipeline.",
-    title: "Startup Atlas: where US startups cluster, and what they build",
-    org: "Personal",
-    period: "2026",
-    summary:
-      "An interactive map of 14,825 US startups, one dot each, coloured by what they build. The data comes from the YC directory and SEC Form D filings, joined, geocoded and deduplicated by a Python pipeline that rebuilds it every night. The site is plain JavaScript and Canvas 2D, with no framework and no build step.",
-    track: "experiment",
-    card: "A map of 14,825 US startups from YC and SEC Form D filings, with filters, hex bins and a state view, rebuilt nightly. Plain JavaScript and Canvas, no framework.",
-    chips: ["14,825 startups", "rebuilt nightly", "no build step"],
-    tags: ["Canvas 2D", "ES modules", "Python", "SEC EDGAR", "geocoding", "GitHub Actions", "Vercel"],
-    links: [{ label: "live map", href: "https://atlas.thanooj.com" }],
-    sections: [
-      {
-        heading: "Problem",
-        body: [
-          "Lists of startups are easy to find; a picture of where they actually are is not. I wanted one map where you can see the clusters, filter by what companies build and how much they have raised, and click any dot to see who founded it and when it last raised. The rule I set: nothing on it is made up. A field the sources don't have says Unknown.",
-        ],
-      },
-      {
-        heading: "Where the data comes from",
-        body: [
-          "Two public sources, joined. The Y Combinator directory gives 4,825 companies with descriptions and founders. SEC Form D filings, which a company files when it raises private money, give the 10,000 most recently active others, with amounts, dates and the people named on the filing.",
-          "Joining them is the hard part. Names differ ('Acme, Inc.' and 'Acme Labs d/b/a Acme'), so matching uses name plus city and state, and only crosses state lines for distinctive names; 465 Form D filers matched a YC company. Holding vehicles, dental-practice roll-ups, surgery centres and families of near-identical LLCs at one address look like startups in the filings and aren't, so the pipeline filters them out.",
-          "Addresses go through the US Census geocoder, with city centroids as a fallback, and dots are nudged so none land in the sea. 331 companies list only a registered agent's office, mostly in Delaware, as their address. Those stay searchable but are kept off the map rather than drawn as a fake cluster in Wilmington.",
-        ],
-      },
-      {
-        heading: "How it is built",
-        body: [
-          "The pipeline is Python standard library only, and needs no API keys. Every request is cached and rate limited, so a nightly GitHub Actions run only fetches what changed, then tests the data and deploys it to Vercel. Parsing every Form D filing since 2019 from scratch went from 4.7 GB of memory to 1.4 GB by streaming each quarter instead of loading it whole.",
-          "The map is Canvas 2D and plain ES modules, served as static files. The US projection is computed once in Python, so the browser only draws. Dots, clusters, hex bins and a state choropleth share one spatial index; the base layer is cached and only the highlight is redrawn on hover. Filters combine and live in the URL, so any view can be shared.",
-          "Fetched text never reaches the page unescaped, the site runs under a strict self-only content security policy, and it works on a 360-pixel phone, with the keyboard, and with reduced motion. 116 unit tests cover the pipeline and a headless browser test drives the site.",
-        ],
-      },
-      {
-        heading: "Honest note",
-        body: [
-          "About a third of the companies land in Other, because keyword rules can't place a company whose filing says little more than its name. The funding stage shown for Form D companies is an estimate from the amounts they reported, and it is labelled as one. And Form D only covers companies that filed one, so this is a map of who raised in the open, not of every startup in the country.",
-        ],
-      },
-    ],
-  },
-  {
     slug: "citi-bike-mlops",
     seoTitle: "Citi Bike demand forecasting: an end-to-end MLOps pipeline",
     metaDescription: "Station-level Citi Bike demand as a scheduled pipeline: Hopsworks feature store, LightGBM, MLflow and a monitoring dashboard. MAE from 139 to 34.4.",
@@ -536,6 +491,11 @@ export const publications: { authorship: string; title: string; venue: string; n
 
 /** smaller things, listed in one line each under the cards */
 export const alsoPulled: { title: string; note: string; href?: string }[] = [
+  {
+    title: "Startup Atlas (a live map of 14.8k US startups)",
+    note: "YC and SEC Form D data joined and geocoded by a nightly Python pipeline, drawn with Canvas 2D and plain JavaScript",
+    href: "https://atlas.thanooj.com",
+  },
   {
     title: "NYC taxi demand pipeline",
     note: "the course template the Citi Bike project was adapted from; hourly demand, same stack, a map of predictions by zone",
